@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#ffe14a" />
+    <meta
+      name="description"
+      content="Zing is a one-tap hopping game. Slip through the gaps in the colour bands."
+    />
+    <title>Zing</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" width="390" height="844" aria-hidden="true"></canvas>
+
+      <div class="hud-score" id="hud-score" hidden>
+        <div id="score">0</div>
+        <div id="hud-best" class="pill">Best 0</div>
+      </div>
+
+      <button id="mute" class="mute" type="button" aria-pressed="false" aria-label="Mute sound">
+        <svg id="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 10h3.2L12 5.5v13L7.2 14H4z"
+            fill="#fff4d8"
+            stroke="#241447"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16 9.2c1.1.9 1.7 2 1.7 2.8s-.6 1.9-1.7 2.8"
+            fill="none"
+            stroke="#241447"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M18.4 7c1.8 1.5 2.8 3.2 2.8 5s-1 3.5-2.8 5"
+            fill="none"
+            stroke="#241447"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg id="icon-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <path
+            d="M4 10h3.2L12 5.5v13L7.2 14H4z"
+            fill="#fff4d8"
+            stroke="#241447"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16 9.5l5 5M21 9.5l-5 5"
+            fill="none"
+            stroke="#241447"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <section id="start-screen" class="screen">
+        <div class="brand">
+          <h1 class="title" aria-label="Zing">
+            <span class="c-red">Z</span>
+            <span class="c-yellow">I</span>
+            <span class="c-green">N</span>
+            <span class="c-orange">G</span>
+          </h1>
+          <div class="dots" aria-hidden="true">
+            <i class="d-red"></i>
+            <i class="d-yellow"></i>
+            <i class="d-green"></i>
+            <i class="d-orange"></i>
+            <i class="d-plum"></i>
+            <i class="d-blue"></i>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="lede">Tap to hop through the colour bands.</p>
+          <button id="play" class="go" type="button">Play</button>
+          <p id="start-best" class="pill">No best yet</p>
+          <p class="keys">Space, click, or the Up arrow hops. M mutes.</p>
+        </div>
+      </section>
+
+      <section id="over-screen" class="screen hidden" aria-labelledby="kicker">
+        <div class="panel">
+          <h2 id="kicker" class="try">Have another go!</h2>
+          <p class="caption">You scored</p>
+          <p id="final-score" class="final">0</p>
+          <p id="over-best" class="pill">No best yet</p>
+          <p id="tip" class="tip">Tap to hop, and slip through the open gap.</p>
+          <button id="again" class="go" type="button">Play again</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

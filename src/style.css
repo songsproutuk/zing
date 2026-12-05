@@ -1,0 +1,414 @@
+:root {
+  --ink: #241447;
+  --paper: #fffaf0;
+  --yellow: #ffe14a;
+  --red: #ff3b5c;
+  --green: #3ddc97;
+  --orange: #ff8a3d;
+  --plum: #c44dff;
+  --blue: #3d8bff;
+  color: var(--ink);
+  background: #ffd56a;
+  font-family: "Fredoka", "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hud-score {
+  position: absolute;
+  top: calc(6px + env(safe-area-inset-top));
+  left: 72px;
+  right: 72px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hud-score[hidden] {
+  display: none;
+}
+
+#score,
+.final {
+  font-family: "Titan One", "Fredoka", sans-serif;
+  font-size: clamp(3.4rem, 18vw, 5.4rem);
+  font-weight: 400;
+  line-height: 0.85;
+  color: #fffdf6;
+  -webkit-text-stroke: 7px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 var(--ink);
+}
+
+#score.bump {
+  animation: bump 0.18s ease;
+}
+
+.pill {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 12px 3px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--ink);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.pill.hot {
+  background: var(--yellow);
+}
+
+.mute {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  z-index: 6;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 4px 0 var(--ink);
+  cursor: pointer;
+}
+
+.mute svg {
+  width: 28px;
+  height: 28px;
+}
+
+.mute svg[hidden] {
+  display: none !important;
+}
+
+.mute:active,
+.go:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.mute:focus-visible,
+.go:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    calc(18px + env(safe-area-inset-top))
+    18px
+    calc(16px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+#over-screen {
+  justify-content: flex-end;
+}
+
+.brand {
+  width: 100%;
+  padding: 0 72px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+  gap: 0.03em;
+  margin: 0;
+  font-family: "Titan One", "Fredoka", sans-serif;
+  font-size: clamp(4.2rem, 20vw, 7.4rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: 0.01em;
+}
+
+.title span {
+  display: inline-block;
+  -webkit-text-stroke: 8px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 var(--ink);
+  animation: letter 1.5s ease-in-out infinite;
+}
+
+.title span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.title span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.title span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.c-red {
+  color: var(--red);
+}
+
+.c-yellow {
+  color: var(--yellow);
+}
+
+.c-green {
+  color: var(--green);
+}
+
+.c-orange {
+  color: var(--orange);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dots i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+}
+
+.d-red {
+  background: var(--red);
+}
+
+.d-yellow {
+  background: var(--yellow);
+}
+
+.d-green {
+  background: var(--green);
+}
+
+.d-orange {
+  background: var(--orange);
+}
+
+.d-plum {
+  background: var(--plum);
+}
+
+.d-blue {
+  background: var(--blue);
+}
+
+.panel {
+  pointer-events: auto;
+  width: min(420px, 100%);
+  padding: 20px 18px 16px;
+  text-align: center;
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--ink);
+}
+
+.panel.pop {
+  animation: pop 0.38s cubic-bezier(0.2, 1.25, 0.36, 1);
+}
+
+.lede,
+.caption,
+.tip,
+.keys,
+h2 {
+  margin: 0;
+}
+
+.lede {
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.caption {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+h2 {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7vw, 2.15rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h2.best {
+  color: #7a22b8;
+}
+
+h2.good {
+  color: #0d8a48;
+}
+
+h2.try {
+  color: #d4233c;
+}
+
+.final {
+  margin: 2px 0 6px;
+}
+
+.tip {
+  min-height: 1.25em;
+  margin: 8px 0 12px;
+  font-weight: 600;
+  color: #5c4d78;
+}
+
+.panel .pill {
+  margin-top: 14px;
+  margin-bottom: 2px;
+}
+
+.go {
+  appearance: none;
+  width: 100%;
+  min-height: 68px;
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 4px solid var(--ink);
+  background: var(--yellow);
+  box-shadow: 0 6px 0 var(--ink);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.keys {
+  display: none;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #5c4d78;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keys {
+    display: block;
+  }
+}
+
+@media (max-width: 350px) {
+  .lede {
+    font-size: 1.12rem;
+  }
+
+  .title {
+    font-size: 3.6rem;
+  }
+
+  .brand {
+    padding: 0 64px;
+  }
+
+  .go {
+    font-size: 1.45rem;
+    min-height: 60px;
+  }
+}
+
+@media (max-height: 560px) {
+  .title {
+    font-size: 3rem;
+  }
+
+  .dots {
+    margin-top: 6px;
+  }
+
+  .panel {
+    padding: 12px 14px;
+  }
+
+  .go {
+    min-height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title span,
+  .panel.pop,
+  #score.bump {
+    animation: none;
+  }
+}
+
+@keyframes letter {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(18px) scale(0.96);
+  }
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.16);
+  }
+}
